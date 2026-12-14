@@ -1,7 +1,7 @@
 {
   "registry_version": "1.0",
   "registry_kind": "cli",
-  "generated_at": "2026-11-24T03:18:01.776Z",
+  "generated_at": "2026-12-14T08:39:54.903Z",
   "plugins": [
     {
       "id": "linux_blast_basic_toolkit",
@@ -2194,6 +2194,204 @@
       "download_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/sra_data_download_high_speed_auto-2.0.3/sra_data_download_high_speed_auto-2.0.3.zip",
       "signature_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/sra_data_download_high_speed_auto-2.0.3/sra_data_download_high_speed_auto-2.0.3.zip.sig",
       "sha256": "d6a3df4702f181553ceb593f15cdad1d347107e7a9301be44cfd50aebb20740c"
+    },
+    {
+      "id": "linux_mcscanx_prepare",
+      "name": {
+        "zh": "1-MCScanX 数据准备",
+        "en": "1-MCScanX Data Preparation"
+      },
+      "description": {
+        "zh": "选择 GFF3/GTF + PEP、CDS 或基因组 FASTA，输出合并及各物种独立的 MCScanX 坐标、各物种 PEP 和输入 QC；基因组模式另输出合并及各物种 CDS。合并文件和单物种文件使用独立工作流输出端口。",
+        "en": "Prepare combined and per-species MCScanX coordinates, per-species PEP and input QC from GFF3/GTF plus PEP, CDS or genomic FASTA. Genome mode also exports combined and per-species CDS. Combined and per-species files use separate workflow output ports."
+      },
+      "type": "cli",
+      "platform": "linux",
+      "registry_kind": "cli",
+      "category": {
+        "zh": "共线性分析",
+        "en": "Collinearity Analysis"
+      },
+      "version": "1.0.0",
+      "download_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/linux_mcscanx_prepare-1.0.0/linux_mcscanx_prepare-1.0.0.zip",
+      "signature_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/linux_mcscanx_prepare-1.0.0/linux_mcscanx_prepare-1.0.0.zip.sig",
+      "sha256": "cf49540a5df73beee13dc2ad05dd55804192c5d57f0223722933f5610367a2b3",
+      "changelog": {
+        "zh": "首次发布。",
+        "en": "Initial release."
+      },
+      "min_app_version": "1.0.8",
+      "docker_image": "taffish/mcscanx",
+      "developer_signature": {
+        "tool_name": "1-MCScanX 数据准备",
+        "developer": "PrimiGenius",
+        "develop_time": "2026-07-31"
+      }
+    },
+    {
+      "id": "linux_mcscanx_homology_blast",
+      "name": {
+        "zh": "2-MCScanX 同源搜索（BLAST）",
+        "en": "2-MCScanX Homology Search (BLAST)"
+      },
+      "description": {
+        "zh": "使用 NCBI BLASTP 按物种分别搜索，筛选后合并为 MCScanX .blast；支持种内、种间及自定义比对物种。",
+        "en": "Run NCBI BLASTP per species pair and merge filtered MCScanX .blast results. Supports self, cross-species and custom comparisons."
+      },
+      "type": "cli",
+      "platform": "linux",
+      "registry_kind": "cli",
+      "category": {
+        "zh": "共线性分析",
+        "en": "Collinearity Analysis"
+      },
+      "version": "1.0.0",
+      "download_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/linux_mcscanx_homology_blast-1.0.0/linux_mcscanx_homology_blast-1.0.0.zip",
+      "signature_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/linux_mcscanx_homology_blast-1.0.0/linux_mcscanx_homology_blast-1.0.0.zip.sig",
+      "sha256": "5bce7998140dcd16888fadc3bc99837464dfa53ecb71c1019169b530d61e06fa",
+      "changelog": {
+        "zh": "首次发布。",
+        "en": "Initial release."
+      },
+      "min_app_version": "1.0.8",
+      "docker_image": "taffish/mcscanx",
+      "developer_signature": {
+        "tool_name": "2-MCScanX 同源搜索（BLAST）",
+        "developer": "PrimiGenius",
+        "develop_time": "2026-10-24"
+      }
+    },
+    {
+      "id": "linux_mcscanx_homology",
+      "name": {
+        "zh": "2-MCScanX 同源搜索（DIAMOND）",
+        "en": "2-MCScanX Homology Search (DIAMOND)"
+      },
+      "description": {
+        "zh": "使用蛋白质 PEP，按物种分别进行 DIAMOND 种内/种间搜索，每个查询基因在每个目标物种分别保留命中，再合并为 MCScanX m8；支持自定义比对物种。",
+        "en": "Use protein PEP for separate intra/inter-species DIAMOND searches, retain hits per query per target species, then merge MCScanX m8 results. Supports custom comparison species."
+      },
+      "type": "cli",
+      "platform": "linux",
+      "registry_kind": "cli",
+      "category": {
+        "zh": "共线性分析",
+        "en": "Collinearity Analysis"
+      },
+      "version": "1.0.0",
+      "download_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/linux_mcscanx_homology-1.0.0/linux_mcscanx_homology-1.0.0.zip",
+      "signature_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/linux_mcscanx_homology-1.0.0/linux_mcscanx_homology-1.0.0.zip.sig",
+      "sha256": "8acd73bc21223f36a3d8c7b1054af9e8378fa0760ccb62dd6f2e43cae79a69f8",
+      "changelog": {
+        "zh": "首次发布。",
+        "en": "Initial release."
+      },
+      "min_app_version": "1.0.8",
+      "docker_image": "taffish/mcscanx",
+      "developer_signature": {
+        "tool_name": "2-MCScanX 同源搜索（PEP/CDS）",
+        "developer": "PrimiGenius",
+        "develop_time": "2026-07-31"
+      }
+    },
+    {
+      "id": "linux_mcscanx_scan",
+      "name": {
+        "zh": "3-MCScanX 共线性扫描",
+        "en": "3-MCScanX Collinearity Scan"
+      },
+      "description": {
+        "zh": "接收第 1 步坐标与第 2 步 BLAST m8（或可靠同源对），检查基因 ID 后运行官方 MCScanX/MCScanX_h，保留本次生成的全部原生结果：.collinearity、原生 HTML，以及条件生成的 .tandem。同染色体相邻基因在输入中有同源关系时才生成 .tandem；仅种间比对通常不生成。输入标准化与校验信息记录在运行日志，不另输出标准化输入或 QC 表。同名结果自动编号，保留此前结果。",
+        "en": "Validate gene IDs, run official MCScanX/MCScanX_h, and preserve every native result generated by this run: .collinearity, native HTML, and conditional .tandem. The tandem file is created only when input homologs are adjacent genes on the same chromosome; cross-species-only comparisons normally do not create it. Normalization and validation are logged without extra input copies or QC tables. Existing results are preserved by numbering colliding prefixes."
+      },
+      "type": "cli",
+      "platform": "linux",
+      "registry_kind": "cli",
+      "category": {
+        "zh": "共线性分析",
+        "en": "Collinearity Analysis"
+      },
+      "version": "1.0.0",
+      "download_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/linux_mcscanx_scan-1.0.0/linux_mcscanx_scan-1.0.0.zip",
+      "signature_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/linux_mcscanx_scan-1.0.0/linux_mcscanx_scan-1.0.0.zip.sig",
+      "sha256": "c1a6e2e5e50e45241cfe40fb1018edcf7604cd1b3de3eba2b39e93c05acc6263",
+      "changelog": {
+        "zh": "首次发布。",
+        "en": "Initial release."
+      },
+      "min_app_version": "1.0.8",
+      "docker_image": "taffish/mcscanx",
+      "developer_signature": {
+        "tool_name": "3-MCScanX 共线性扫描",
+        "developer": "PrimiGenius",
+        "develop_time": "2026-07-31"
+      }
+    },
+    {
+      "id": "linux_mcscanx_duplicate_classifier",
+      "name": {
+        "zh": "4-MCScanX 重复基因分类",
+        "en": "4-MCScanX Duplicate Gene Classification"
+      },
+      "description": {
+        "zh": "按上传顺序对各单物种 GFF 逐个运行官方 duplicate_gene_classifier；每个任务共用同一份 BLAST，并按当前 GFF 的基因 ID 筛选种内命中。结果以 GFF 文件名分别输出，重名自动编号，避免覆盖。",
+        "en": "Run the official duplicate_gene_classifier sequentially in uploaded GFF order, one genome per task. Reuse one BLAST file and retain only hits within the current GFF. Name outputs by GFF, adding a suffix on collisions to avoid overwriting."
+      },
+      "type": "cli",
+      "platform": "linux",
+      "registry_kind": "cli",
+      "category": {
+        "zh": "共线性分析",
+        "en": "Collinearity Analysis"
+      },
+      "version": "1.0.0",
+      "download_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/linux_mcscanx_duplicate_classifier-1.0.0/linux_mcscanx_duplicate_classifier-1.0.0.zip",
+      "signature_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/linux_mcscanx_duplicate_classifier-1.0.0/linux_mcscanx_duplicate_classifier-1.0.0.zip.sig",
+      "sha256": "4d04b84d3bd757bd2a0ba403eaab292cc10e1eb12ec14aa92e126bdbe8b0d562",
+      "changelog": {
+        "zh": "首次发布。",
+        "en": "Initial release."
+      },
+      "min_app_version": "1.0.8",
+      "docker_image": "taffish/mcscanx",
+      "developer_signature": {
+        "tool_name": "4-MCScanX 重复基因分类",
+        "developer": "PrimiGenius",
+        "develop_time": "2026-07-31"
+      }
+    },
+    {
+      "id": "linux_mcscanx_block_tools",
+      "name": {
+        "zh": "5-MCScanX 区块与家族分析",
+        "en": "5-MCScanX Block and Family Analysis"
+      },
+      "description": {
+        "zh": "按需组合官方下游工具：扩展共线串联阵列、拆解多重比对深度、构建共线基因组、提取家族内共线对及重复来源富集。界面仅显示所选任务真正需要的附加文件。",
+        "en": "Run selected official downstream tools for tandem-array expansion, multiple-alignment depth, collinear gene groups, within-family pairs, and duplicate-origin enrichment. The UI exposes only files required by selected tasks."
+      },
+      "type": "cli",
+      "platform": "linux",
+      "registry_kind": "cli",
+      "category": {
+        "zh": "共线性分析",
+        "en": "Collinearity Analysis"
+      },
+      "version": "1.0.0",
+      "download_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/linux_mcscanx_block_tools-1.0.0/linux_mcscanx_block_tools-1.0.0.zip",
+      "signature_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/linux_mcscanx_block_tools-1.0.0/linux_mcscanx_block_tools-1.0.0.zip.sig",
+      "sha256": "d1793f8daf45d74b421e38a4dddd93f3958080e84732af761a8826dff7d3e8da",
+      "changelog": {
+        "zh": "首次发布。",
+        "en": "Initial release."
+      },
+      "min_app_version": "1.0.8",
+      "docker_image": "taffish/mcscanx",
+      "developer_signature": {
+        "tool_name": "5-MCScanX 区块与家族分析",
+        "developer": "PrimiGenius",
+        "develop_time": "2026-07-31"
+      }
     }
   ]
 }
