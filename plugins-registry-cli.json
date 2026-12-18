@@ -1264,13 +1264,13 @@
         "zh": "多序列比对可视化",
         "en": "Alignment Visualization"
       },
-      "version": "1.0.1",
-      "download_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/MSA_View-1.0.1/MSA_View-1.0.1.zip",
-      "signature_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/MSA_View-1.0.1/MSA_View-1.0.1.zip.sig",
-      "sha256": "6ad73e71435a3456a3527b486d2d7ae9326f2ba9fda5b8da2c42ecd93ed6ab66",
+      "version": "1.0.2",
+      "download_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/MSA_View-1.0.2/MSA_View-1.0.2.zip",
+      "signature_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/MSA_View-1.0.2/MSA_View-1.0.2.zip.sig",
+      "sha256": "bebc136b00ef728e671ae8ebf5b135749957191473aca95b5569f62c04998402",
       "changelog": {
-        "zh": "升级内置 JAR，更新序列显示、Identity 概览及勾选序列导出功能。",
-        "en": "Upgrade the bundled JAR with alignment display, Identity overview, and checked-sequence export updates."
+        "zh": "升级内置 JAR，优化 PDF 导出序列排版与字体选择，并修复折行模式下名称栏间隔行背景。",
+        "en": "Upgrade the bundled JAR with improved PDF export layout, font selection, and wrapped name-panel spacing."
       },
       "min_app_version": "1.0.3",
       "developer_signature": {
@@ -1293,13 +1293,13 @@
         "zh": "文件预览工具",
         "en": "File Preview Tool"
       },
-      "version": "1.0.0",
-      "download_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/BIGfile_View-1.0.0/BIGfile_View-1.0.0.zip",
-      "signature_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/BIGfile_View-1.0.0/BIGfile_View-1.0.0.zip.sig",
-      "sha256": "4584fc921356aed8e1deac0e63075edf17d215eef5e94d24063524db50922943",
+      "version": "1.0.1",
+      "download_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/BIGfile_View-1.0.1/BIGfile_View-1.0.1.zip",
+      "signature_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/BIGfile_View-1.0.1/BIGfile_View-1.0.1.zip.sig",
+      "sha256": "f52224220fa002ef710e416e0400d609fbf0319b2f2fdce2b6d0549e868187c1",
       "changelog": {
-        "zh": "首次发布",
-        "en": "Initial release"
+        "zh": "升级内置 JAR。",
+        "en": "Upgrade the bundled JAR."
       },
       "min_app_version": "1.0.3",
       "developer_signature": {
@@ -1322,13 +1322,13 @@
         "zh": "序列比对与文件预览",
         "en": "Alignment & File Preview"
       },
-      "version": "1.0.1",
-      "download_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/MSA_BIGfile_View-1.0.1/MSA_BIGfile_View-1.0.1.zip",
-      "signature_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/MSA_BIGfile_View-1.0.1/MSA_BIGfile_View-1.0.1.zip.sig",
-      "sha256": "f525ffc0d3f09320f5abcc41462fdfb485be940916023dfadd9358816a54f50c",
+      "version": "1.0.2",
+      "download_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/MSA_BIGfile_View-1.0.2/MSA_BIGfile_View-1.0.2.zip",
+      "signature_url": "https://github.com/jianbai-design/PrimiGenius-plugins/releases/download/MSA_BIGfile_View-1.0.2/MSA_BIGfile_View-1.0.2.zip.sig",
+      "sha256": "977f4710468c1d63535cf6ee52a4d3768471139dd986bac3323f91c0cd4ec0c6",
       "changelog": {
-        "zh": "升级内置 JAR，更新序列显示、Identity 概览及勾选序列导出功能。",
-        "en": "Upgrade the bundled JAR with alignment display, Identity overview, and checked-sequence export updates."
+        "zh": "升级内置 JAR，优化 PDF 导出序列排版与字体选择，并修复折行模式下名称栏间隔行背景。",
+        "en": "Upgrade the bundled JAR with improved PDF export layout, font selection, and wrapped name-panel spacing."
       },
       "min_app_version": "1.0.3",
       "developer_signature": {
