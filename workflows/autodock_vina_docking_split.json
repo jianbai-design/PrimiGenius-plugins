@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "workDir": "",
+  "nodes": [
+    {
+      "id": "n-1779200476495-823",
+      "pluginId": "vina_matrix",
+      "x": 248.333,
+      "y": 269.667,
+      "params": {
+        "center_x": 0,
+        "center_y": 0,
+        "center_z": 10,
+        "size_x": 20,
+        "size_y": 20,
+        "size_z": 20,
+        "exhaustiveness": 8,
+        "num_modes": 9,
+        "energy_range": 3,
+        "cpu": 0
+      }
+    },
+    {
+      "id": "n-1779200477635-247",
+      "pluginId": "vina_split",
+      "x": 613,
+      "y": 211,
+      "params": {}
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "nodeId": "n-1779200476495-823",
+        "port": "0",
+        "portKey": "n-1779200476495-823::docking_results::out::0"
+      },
+      "to": {
+        "nodeId": "n-1779200477635-247",
+        "port": "0",
+        "portKey": "n-1779200477635-247::pdbqt_file::in::0"
+      }
+    }
+  ]
+}

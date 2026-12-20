@@ -1,0 +1,375 @@
+{
+  "registry_version": "1.0",
+  "registry_kind": "workflow",
+  "generated_at": "2026-12-20T09:03:22.834Z",
+  "workflows": [
+    {
+      "id": "autodock_vina_docking_split",
+      "name": {
+        "zh": "AutoDock Vina 对接与结果拆分",
+        "en": "AutoDock Vina Docking & Result Splitting"
+      },
+      "description": {
+        "zh": "串联 Vina 批量分子对接与对接结果拆分工具，快速完成受体-配体对接并拆分各构象结果文件。",
+        "en": "Chains Vina batch molecular docking with result splitting to run receptor-ligand docking and separate docked conformations."
+      },
+      "notes": "",
+      "category": {
+        "zh": "分子对接",
+        "en": "Molecular Docking"
+      },
+      "version": "1.0.0",
+      "workflow_version": 1,
+      "include_params": true,
+      "file": "workflows/autodock_vina_docking_split.json",
+      "original_filename": "Autodockvina对接+结果拆分.json",
+      "download_url": "https://raw.githubusercontent.com/jianbai-design/PrimiGenius-plugins/main/workflows/autodock_vina_docking_split.json",
+      "sha256": "4634f66d5f235cdf7c0aff31d99900680acb0833072dbd22245cb2062765cbe2",
+      "size": 896,
+      "node_count": 2,
+      "connection_count": 1,
+      "plugin_ids": [
+        "vina_matrix",
+        "vina_split"
+      ],
+      "plugins": [
+        {
+          "id": "vina_matrix",
+          "name": {
+            "zh": "Vina 对接",
+            "en": "Vina Docking"
+          }
+        },
+        {
+          "id": "vina_split",
+          "name": {
+            "zh": "Vina 结果拆分工具",
+            "en": "Vina Result Splitter"
+          }
+        }
+      ],
+      "author": "PrimiGenius",
+      "updated_at": "2026-05-19T14:22:05.690Z"
+    },
+    {
+      "id": "jcvi_synteny",
+      "name": {
+        "zh": "JCVI 基因组共线性分析",
+        "en": "JCVI Genome Synteny Analysis"
+      },
+      "description": {
+        "zh": "覆盖 JCVI 数据准备、成对共线性、点图与深度图、共线性区块构建、Seqid/Block Layout 准备以及 Karyotype/Blocks 绘图的全流程共线性分析工作流。",
+        "en": "End-to-end JCVI synteny workflow covering data preparation, pairwise synteny, dotplot/depth, compara synteny blocks, seqid/block layout preparation, and karyotype/blocks plotting."
+      },
+      "notes": "需要确定以下插件（仅写序号）的信息是否填写好了：\n1-需要确保mRNA ID属性 是ID还是Name\n2-共线性策略要填清晰，例如：Vv-Pp,Pp-Tc\n4-填写好参考物种，例如：Pp\n5.1-要填写输出的轨道顺序，这决定了物种的连线顺序，例如：Vv,Pp,Tc\n5.2-至少填写一个关注基因id，要在bed或cds中找名称",
+      "category": {
+        "zh": "比较基因组学",
+        "en": "Comparative Genomics"
+      },
+      "version": "1.0.0",
+      "workflow_version": 4,
+      "include_params": false,
+      "file": "workflows/jcvi_synteny.json",
+      "original_filename": "JCVI.json",
+      "download_url": "https://raw.githubusercontent.com/jianbai-design/PrimiGenius-plugins/main/workflows/jcvi_synteny.json",
+      "sha256": "04de1d22ac0205e14f1a38d95ce27298c87fdcfe434a887f44c72026d1776074",
+      "size": 5832,
+      "node_count": 8,
+      "connection_count": 14,
+      "plugin_ids": [
+        "linux_jcvi_prepare",
+        "linux_jcvi_dotplot",
+        "linux_jcvi_compara_synteny",
+        "linux_jcvi_block_layout_creat",
+        "linux_jcvi_seqid_layout_creat",
+        "linux_jcvi_blocks_graphics",
+        "linux_jcvi_karyotype",
+        "linux_jcvi_ortholog_synteny"
+      ],
+      "plugins": [
+        {
+          "id": "linux_jcvi_prepare",
+          "name": {
+            "zh": "1-JCVI 数据准备",
+            "en": "1-JCVI Data Preparation"
+          }
+        },
+        {
+          "id": "linux_jcvi_dotplot",
+          "name": {
+            "zh": "3-JCVI 点图与深度图",
+            "en": "3-JCVI Dotplot and Depth"
+          }
+        },
+        {
+          "id": "linux_jcvi_compara_synteny",
+          "name": {
+            "zh": "4-JCVI 共线性区块构建",
+            "en": "4-JCVI Compara Synteny Block"
+          }
+        },
+        {
+          "id": "linux_jcvi_block_layout_creat",
+          "name": {
+            "zh": "5.2-JCVI Block & Layout 准备",
+            "en": "5.2-JCVI Block & Layout Preparation"
+          }
+        },
+        {
+          "id": "linux_jcvi_seqid_layout_creat",
+          "name": {
+            "zh": "5.1-JCVI Seqid & Layout 准备",
+            "en": "5.1-JCVI Seqid & Layout Preparation"
+          }
+        },
+        {
+          "id": "linux_jcvi_blocks_graphics",
+          "name": {
+            "zh": "6.1-JCVI Blocks 局部绘图",
+            "en": "6.1-JCVI Blocks Synteny Graphics"
+          }
+        },
+        {
+          "id": "linux_jcvi_karyotype",
+          "name": {
+            "zh": "6.2-JCVI Karyotype 基因组绘图",
+            "en": "6.2-JCVI Karyotype Plot"
+          }
+        },
+        {
+          "id": "linux_jcvi_ortholog_synteny",
+          "name": {
+            "zh": "2-JCVI 成对共线性",
+            "en": "2-JCVI Pairwise Synteny"
+          }
+        }
+      ],
+      "author": "PrimiGenius",
+      "updated_at": "2026-07-19T09:52:45.051Z"
+    },
+    {
+      "id": "mcscanx_synteny",
+      "name": {
+        "zh": "MCScanX 共线性分析",
+        "en": "MCScanX Synteny Analysis"
+      },
+      "description": {
+        "zh": "串联 MCScanX 数据准备、同源搜索（DIAMOND/BLAST）、共线性扫描、重复基因分类及区块与家族分析的完整工作流。",
+        "en": "Complete MCScanX workflow linking data preparation, homology search (DIAMOND/BLAST), collinearity scan, duplicate gene classification, and block/family analysis."
+      },
+      "notes": "1，数据准备插件的注释文件和cds/pep/基因组，顺序必须一致，可以拖动排序。\n2，Blastp和DIAMOND两个比对工具的结果几乎一致，如果数据量数据量比较大，建议使用DIAMOND，这个速度更快。\n3，如果不需要种内的共线性搜索，可以在同源搜索插件中自定义比对的对象，例如tc-vv，这样程序就不会做vv-vv和tc-tc这类自身比对了。后续共线性扫描改为种间即可，不改为种间会报错。",
+      "category": {
+        "zh": "比较基因组学",
+        "en": "Comparative Genomics"
+      },
+      "version": "1.0.0",
+      "workflow_version": 4,
+      "include_params": false,
+      "file": "workflows/mcscanx_synteny.json",
+      "original_filename": "MCscanX工作流.json",
+      "download_url": "https://raw.githubusercontent.com/jianbai-design/PrimiGenius-plugins/main/workflows/mcscanx_synteny.json",
+      "sha256": "ad10dc3b96d6b3eda7553bf3b45edd3cb98674fc15b2bce4b923324b60de522b",
+      "size": 4193,
+      "node_count": 6,
+      "connection_count": 9,
+      "plugin_ids": [
+        "linux_mcscanx_prepare",
+        "linux_mcscanx_homology_blast",
+        "linux_mcscanx_homology",
+        "linux_mcscanx_scan",
+        "linux_mcscanx_duplicate_classifier",
+        "linux_mcscanx_block_tools"
+      ],
+      "plugins": [
+        {
+          "id": "linux_mcscanx_prepare",
+          "name": {
+            "zh": "1-MCScanX 数据准备",
+            "en": "1-MCScanX Data Preparation"
+          }
+        },
+        {
+          "id": "linux_mcscanx_homology_blast",
+          "name": {
+            "zh": "2-MCScanX 同源搜索（BLAST）",
+            "en": "2-MCScanX Homology Search (BLAST)"
+          }
+        },
+        {
+          "id": "linux_mcscanx_homology",
+          "name": {
+            "zh": "2-MCScanX 同源搜索（DIAMOND）",
+            "en": "2-MCScanX Homology Search (DIAMOND)"
+          }
+        },
+        {
+          "id": "linux_mcscanx_scan",
+          "name": {
+            "zh": "3-MCScanX 共线性扫描",
+            "en": "3-MCScanX Collinearity Scan"
+          }
+        },
+        {
+          "id": "linux_mcscanx_duplicate_classifier",
+          "name": {
+            "zh": "4-MCScanX 重复基因分类",
+            "en": "4-MCScanX Duplicate Gene Classification"
+          }
+        },
+        {
+          "id": "linux_mcscanx_block_tools",
+          "name": {
+            "zh": "5-MCScanX 区块与家族分析",
+            "en": "5-MCScanX Block and Family Analysis"
+          }
+        }
+      ],
+      "author": "PrimiGenius",
+      "updated_at": "2026-12-14T06:37:47.059Z"
+    },
+    {
+      "id": "bulk_rnaseq",
+      "name": {
+        "zh": "常用 Bulk 转录组（有参或无参）",
+        "en": "Bulk RNA-seq (Reference / De novo Assembly)"
+      },
+      "description": {
+        "zh": "集成 Trim Galore 质控、HISAT2 建索引与比对、StringTie 组装与表达定量以及 FeatureCounts 计数的常用 Bulk RNA-seq 分析流程。",
+        "en": "Standard bulk RNA-seq pipeline integrating Trim Galore QC, HISAT2 indexing and alignment, StringTie assembly and quantification, and FeatureCounts counting."
+      },
+      "notes": "",
+      "category": {
+        "zh": "转录组学",
+        "en": "Transcriptomics"
+      },
+      "version": "1.0.0",
+      "workflow_version": 1,
+      "include_params": true,
+      "file": "workflows/bulk_rnaseq.json",
+      "original_filename": "常用bulk转录组（有参或无参）.json",
+      "download_url": "https://raw.githubusercontent.com/jianbai-design/PrimiGenius-plugins/main/workflows/bulk_rnaseq.json",
+      "sha256": "4dc05fdc7c794f717542644b359b6d206ff078881634d1b06cf906c178d95192",
+      "size": 3582,
+      "node_count": 6,
+      "connection_count": 4,
+      "plugin_ids": [
+        "hisat2_build",
+        "hisat2_align",
+        "stringtie_quant",
+        "stringtie_assemble",
+        "feature_counts",
+        "trim_galore_qc"
+      ],
+      "plugins": [
+        {
+          "id": "hisat2_build",
+          "name": {
+            "zh": "HISAT2 建立索引",
+            "en": "HISAT2 Index Build"
+          }
+        },
+        {
+          "id": "hisat2_align",
+          "name": {
+            "zh": "HISAT2 序列比对",
+            "en": "HISAT2 Alignment"
+          }
+        },
+        {
+          "id": "stringtie_quant",
+          "name": {
+            "zh": "StringTie 表达定量",
+            "en": "StringTie Quantification"
+          }
+        },
+        {
+          "id": "stringtie_assemble",
+          "name": {
+            "zh": "StringTie 组装",
+            "en": "StringTie Assembly"
+          }
+        },
+        {
+          "id": "feature_counts",
+          "name": {
+            "zh": "FeatureCounts 定量",
+            "en": "FeatureCounts Quantification"
+          }
+        },
+        {
+          "id": "trim_galore_qc",
+          "name": {
+            "zh": "Trim Galore 质控 (PE/SE)",
+            "en": "Trim Galore QC (PE/SE)"
+          }
+        }
+      ],
+      "author": "PrimiGenius",
+      "updated_at": "2026-05-15T15:51:52.913Z"
+    },
+    {
+      "id": "ml_phylo_tree",
+      "name": {
+        "zh": "构建 ML 系统发育树",
+        "en": "ML Phylogenetic Tree Construction"
+      },
+      "description": {
+        "zh": "集成 MAFFT/MUSCLE 多序列比对、trimAl 比对修剪与 IQ-TREE2 最大似然法建树的系统发育分析工作流。",
+        "en": "Phylogenetic workflow combining MAFFT/MUSCLE multiple sequence alignment, trimAl alignment trimming, and IQ-TREE2 maximum-likelihood tree inference."
+      },
+      "notes": "",
+      "category": {
+        "zh": "系统发育",
+        "en": "Phylogenetics"
+      },
+      "version": "1.0.0",
+      "workflow_version": 1,
+      "include_params": true,
+      "file": "workflows/ml_phylo_tree.json",
+      "original_filename": "构建ML树工作流.json",
+      "download_url": "https://raw.githubusercontent.com/jianbai-design/PrimiGenius-plugins/main/workflows/ml_phylo_tree.json",
+      "sha256": "e0b0bde699a726983ca79996bf0ad8346f8f45daabcd56d60fb214bf8e6c770d",
+      "size": 2132,
+      "node_count": 4,
+      "connection_count": 2,
+      "plugin_ids": [
+        "mafft_align",
+        "iqtree_phylo",
+        "muscle_align",
+        "trimal_trim"
+      ],
+      "plugins": [
+        {
+          "id": "mafft_align",
+          "name": {
+            "zh": "MAFFT 多序列比对",
+            "en": "MAFFT Multiple Alignment"
+          }
+        },
+        {
+          "id": "iqtree_phylo",
+          "name": {
+            "zh": "IQ-TREE2 建树",
+            "en": "IQ-TREE2 Phylogenetics"
+          }
+        },
+        {
+          "id": "muscle_align",
+          "name": {
+            "zh": "MUSCLE 多序列比对",
+            "en": "MUSCLE Multiple Alignment"
+          }
+        },
+        {
+          "id": "trimal_trim",
+          "name": {
+            "zh": "trimAl 比对修剪",
+            "en": "trimAl Alignment Trimming"
+          }
+        }
+      ],
+      "author": "PrimiGenius",
+      "updated_at": "2026-06-06T13:03:28.057Z"
+    }
+  ]
+}

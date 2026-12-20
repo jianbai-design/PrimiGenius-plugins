@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "workDir": "",
+  "nodes": [
+    {
+      "id": "n-1780750939316-905",
+      "pluginId": "mafft_align",
+      "x": 172,
+      "y": 182.667,
+      "params": {
+        "strategy": "auto",
+        "output_format": "fasta",
+        "threads": -1,
+        "threadit": 0,
+        "seq_type": "auto",
+        "op": 1.53,
+        "ep": 0,
+        "adjust_direction": false,
+        "reorder": false,
+        "treeout": false,
+        "quiet": false,
+        "extra_params": ""
+      }
+    },
+    {
+      "id": "n-1780750950417-220",
+      "pluginId": "iqtree_phylo",
+      "x": 942.333,
+      "y": 179.333,
+      "params": {
+        "model": "MFP",
+        "threads": 4,
+        "bootstrap_method": "-bb",
+        "bootstrap": "5000",
+        "sh_alrt": "0",
+        "bnni": false,
+        "seq_type": "auto",
+        "outgroup": "",
+        "redo": false,
+        "extra_params": ""
+      }
+    },
+    {
+      "id": "n-1780750953964-751",
+      "pluginId": "muscle_align",
+      "x": 167,
+      "y": 572.333,
+      "params": {
+        "align_mode": "align",
+        "seqtype": "auto",
+        "threads": 4,
+        "out_format": "fasta",
+        "consiters": 2,
+        "refineiters": 100,
+        "extra_params": ""
+      }
+    },
+    {
+      "id": "n-1780750955591-685",
+      "pluginId": "trimal_trim",
+      "x": 572,
+      "y": 242.667,
+      "params": {
+        "trim_mode": "automated1",
+        "out_format": "fasta",
+        "html_report": true
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "nodeId": "n-1780750939316-905",
+        "port": "0",
+        "portKey": "n-1780750939316-905::aligned_output::out::0"
+      },
+      "to": {
+        "nodeId": "n-1780750955591-685",
+        "port": "0",
+        "portKey": "n-1780750955591-685::input_alignment::in::0"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1780750955591-685",
+        "port": "0",
+        "portKey": "n-1780750955591-685::trimmed_aln::out::0"
+      },
+      "to": {
+        "nodeId": "n-1780750950417-220",
+        "port": "0",
+        "portKey": "n-1780750950417-220::input_alignment::in::0"
+      }
+    }
+  ]
+}

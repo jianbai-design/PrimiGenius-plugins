@@ -1,0 +1,225 @@
+{
+  "version": 4,
+  "description": "需要确定以下插件（仅写序号）的信息是否填写好了：\n1-需要确保mRNA ID属性 是ID还是Name\n2-共线性策略要填清晰，例如：Vv-Pp,Pp-Tc\n4-填写好参考物种，例如：Pp\n5.1-要填写输出的轨道顺序，这决定了物种的连线顺序，例如：Vv,Pp,Tc\n5.2-至少填写一个关注基因id，要在bed或cds中找名称",
+  "includeParams": false,
+  "nodes": [
+    {
+      "id": "n-1784452912768-39",
+      "pluginId": "linux_jcvi_prepare",
+      "x": 83.4444,
+      "y": 106.889
+    },
+    {
+      "id": "n-1784452912769-440",
+      "pluginId": "linux_jcvi_dotplot",
+      "x": 904.667,
+      "y": 98.7778
+    },
+    {
+      "id": "n-1784452912769-10",
+      "pluginId": "linux_jcvi_compara_synteny",
+      "x": 907.03,
+      "y": 512.909
+    },
+    {
+      "id": "n-1784452912770-626",
+      "pluginId": "linux_jcvi_block_layout_creat",
+      "x": 1295.98,
+      "y": 98.1176
+    },
+    {
+      "id": "n-1784452912771-863",
+      "pluginId": "linux_jcvi_seqid_layout_creat",
+      "x": 904.275,
+      "y": 965.406
+    },
+    {
+      "id": "n-1784452912771-685",
+      "pluginId": "linux_jcvi_blocks_graphics",
+      "x": 1682.55,
+      "y": 335.515
+    },
+    {
+      "id": "n-1784452912772-439",
+      "pluginId": "linux_jcvi_karyotype",
+      "x": 1299,
+      "y": 865
+    },
+    {
+      "id": "n-1784452912772-467",
+      "pluginId": "linux_jcvi_ortholog_synteny",
+      "x": 487.273,
+      "y": 102.667
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "nodeId": "n-1784452912770-626",
+        "port": "2",
+        "portKey": "n-1784452912770-626::layout_file::out::2"
+      },
+      "to": {
+        "nodeId": "n-1784452912771-685",
+        "port": "1",
+        "portKey": "n-1784452912771-685::layout_file::in::1"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1784452912770-626",
+        "port": "1",
+        "portKey": "n-1784452912770-626::processed_blocks::out::1"
+      },
+      "to": {
+        "nodeId": "n-1784452912771-685",
+        "port": "0",
+        "portKey": "n-1784452912771-685::blocks_file::in::0"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1784452912771-863",
+        "port": "0",
+        "portKey": "n-1784452912771-863::seqids_file::out::0"
+      },
+      "to": {
+        "nodeId": "n-1784452912772-439",
+        "port": "0",
+        "portKey": "n-1784452912772-439::seqids_file::in::0"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1784452912771-863",
+        "port": "1",
+        "portKey": "n-1784452912771-863::layout_file::out::1"
+      },
+      "to": {
+        "nodeId": "n-1784452912772-439",
+        "port": "1",
+        "portKey": "n-1784452912772-439::layout_file::in::1"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1784452912770-626",
+        "port": "0",
+        "portKey": "n-1784452912770-626::merged_bed::out::0"
+      },
+      "to": {
+        "nodeId": "n-1784452912771-685",
+        "port": "2",
+        "portKey": "n-1784452912771-685::merged_bed::in::2"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1784452912771-863",
+        "port": "2",
+        "portKey": "n-1784452912771-863::bed_files_out::out::2"
+      },
+      "to": {
+        "nodeId": "n-1784452912770-626",
+        "port": "1",
+        "portKey": "n-1784452912770-626::bed_files::in::1"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1784452912772-467",
+        "port": "3",
+        "portKey": "n-1784452912772-467::species_bed::out::3"
+      },
+      "to": {
+        "nodeId": "n-1784452912769-440",
+        "port": "0",
+        "portKey": "n-1784452912769-440::group_files::in::0"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1784452912772-467",
+        "port": "1",
+        "portKey": "n-1784452912772-467::anchors::out::1"
+      },
+      "to": {
+        "nodeId": "n-1784452912769-440",
+        "port": "0",
+        "portKey": "n-1784452912769-440::group_files::in::0"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1784452912768-39",
+        "port": "1",
+        "portKey": "n-1784452912768-39::species_bed::out::1"
+      },
+      "to": {
+        "nodeId": "n-1784452912772-467",
+        "port": "0",
+        "portKey": "n-1784452912772-467::species_files::in::0"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1784452912768-39",
+        "port": "2",
+        "portKey": "n-1784452912768-39::jcvi_sequence::out::2"
+      },
+      "to": {
+        "nodeId": "n-1784452912772-467",
+        "port": "0",
+        "portKey": "n-1784452912772-467::species_files::in::0"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1784452912772-467",
+        "port": "2",
+        "portKey": "n-1784452912772-467::lifted_anchors::out::2"
+      },
+      "to": {
+        "nodeId": "n-1784452912769-10",
+        "port": "0",
+        "portKey": "n-1784452912769-10::anchors_files::in::0"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1784452912772-467",
+        "port": "3",
+        "portKey": "n-1784452912772-467::species_bed::out::3"
+      },
+      "to": {
+        "nodeId": "n-1784452912771-863",
+        "port": "0",
+        "portKey": "n-1784452912771-863::bed_files::in::0"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1784452912772-467",
+        "port": "0",
+        "portKey": "n-1784452912772-467::anchors_simple::out::0"
+      },
+      "to": {
+        "nodeId": "n-1784452912771-863",
+        "port": "1",
+        "portKey": "n-1784452912771-863::simple_files::in::1"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1784452912769-10",
+        "port": "1",
+        "portKey": "n-1784452912769-10::merged_block::out::1"
+      },
+      "to": {
+        "nodeId": "n-1784452912770-626",
+        "port": "0",
+        "portKey": "n-1784452912770-626::block_file::in::0"
+      }
+    }
+  ]
+}

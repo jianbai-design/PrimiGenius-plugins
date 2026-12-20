@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "workDir": "",
+  "nodes": [
+    {
+      "id": "n-1778860053122-226",
+      "pluginId": "hisat2_build",
+      "x": 328,
+      "y": 251.078,
+      "params": {
+        "threads": 8
+      }
+    },
+    {
+      "id": "n-1778860053123-903",
+      "pluginId": "hisat2_align",
+      "x": 700.118,
+      "y": 246.941,
+      "params": {
+        "align_mode": "end-to-end",
+        "phred_opt": "--phred33",
+        "rna_strandness_opt": "",
+        "dta_flag": false,
+        "no_mixed_flag": false,
+        "no_discordant_flag": false,
+        "max_alignments": 5,
+        "min_intronlen": 20,
+        "max_intronlen": 500000,
+        "mp": "6,2",
+        "sp": "2,1",
+        "np": 1,
+        "score_min": "L,0,-0.2",
+        "keep_sam": false,
+        "threads": 8
+      }
+    },
+    {
+      "id": "n-1778860053123-415",
+      "pluginId": "stringtie_quant",
+      "x": 1136.76,
+      "y": 98,
+      "params": {
+        "long_reads": false,
+        "no_multimapping": false,
+        "min_len": 200,
+        "min_cov": 1,
+        "ballgown_opt": false,
+        "output_matrices": false,
+        "strand_opt": "",
+        "threads": 4,
+        "remove_zero_rows": false
+      }
+    },
+    {
+      "id": "n-1778860053124-545",
+      "pluginId": "stringtie_assemble",
+      "x": 703.471,
+      "y": 805.804,
+      "params": {
+        "merge_all": true,
+        "label_prefix": "STRG",
+        "min_len": 200,
+        "min_cov": 2.5,
+        "min_iso": 0.1,
+        "strand_opt": "",
+        "threads": 4
+      }
+    },
+    {
+      "id": "n-1778860053124-664",
+      "pluginId": "feature_counts",
+      "x": 1137.72,
+      "y": 852.322,
+      "params": {
+        "is_paired": false,
+        "feature_type": "exon",
+        "attr_type": "gene_id",
+        "stranded": "0",
+        "min_quality": 10,
+        "threads": 4,
+        "remove_zero_rows": false
+      }
+    },
+    {
+      "id": "n-1778860058690-979",
+      "pluginId": "trim_galore_qc",
+      "x": 326.849,
+      "y": 544,
+      "params": {
+        "threads": 4,
+        "quality": 20,
+        "length": 20,
+        "adapter": "",
+        "phred_mode": "auto",
+        "stringency": 1,
+        "error_rate": 0.1,
+        "max_length": 0,
+        "paired": false,
+        "retain_unpaired": false,
+        "trim_n": false,
+        "gzip_output": true
+      }
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "nodeId": "n-1778860053122-226",
+        "port": "0",
+        "portKey": "n-1778860053122-226::genome_index::out::0"
+      },
+      "to": {
+        "nodeId": "n-1778860053123-903",
+        "port": "0",
+        "portKey": "n-1778860053123-903::index_file::in::0"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1778860053123-903",
+        "port": "1",
+        "portKey": "n-1778860053123-903::sorted_bam::out::1"
+      },
+      "to": {
+        "nodeId": "n-1778860053123-415",
+        "port": "0",
+        "portKey": "n-1778860053123-415::input_bams::in::0"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1778860053123-903",
+        "port": "1",
+        "portKey": "n-1778860053123-903::sorted_bam::out::1"
+      },
+      "to": {
+        "nodeId": "n-1778860053124-664",
+        "port": "0",
+        "portKey": "n-1778860053124-664::input_bams::in::0"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1778860058690-979",
+        "port": "0",
+        "portKey": "n-1778860058690-979::clean_fastq::out::0"
+      },
+      "to": {
+        "nodeId": "n-1778860053123-903",
+        "port": "1",
+        "portKey": "n-1778860053123-903::input_reads::in::1"
+      }
+    }
+  ]
+}

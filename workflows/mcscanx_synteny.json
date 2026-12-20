@@ -1,0 +1,153 @@
+{
+  "version": 4,
+  "description": "1，数据准备插件的注释文件和cds/pep/基因组，顺序必须一致，可以拖动排序。\n2，Blastp和DIAMOND两个比对工具的结果几乎一致，如果数据量数据量比较大，建议使用DIAMOND，这个速度更快。\n3，如果不需要种内的共线性搜索，可以在同源搜索插件中自定义比对的对象，例如tc-vv，这样程序就不会做vv-vv和tc-tc这类自身比对了。后续共线性扫描改为种间即可，不改为种间会报错。",
+  "includeParams": false,
+  "nodes": [
+    {
+      "id": "n-1797227808894-427",
+      "pluginId": "linux_mcscanx_prepare",
+      "x": 142.333,
+      "y": 134.667
+    },
+    {
+      "id": "n-1797227808898-270",
+      "pluginId": "linux_mcscanx_homology_blast",
+      "x": 588.812,
+      "y": 98.6753
+    },
+    {
+      "id": "n-1797227808899-319",
+      "pluginId": "linux_mcscanx_homology",
+      "x": 589.778,
+      "y": 435.692
+    },
+    {
+      "id": "n-1797227808900-742",
+      "pluginId": "linux_mcscanx_scan",
+      "x": 1006.89,
+      "y": 180.868
+    },
+    {
+      "id": "n-1797227808900-667",
+      "pluginId": "linux_mcscanx_duplicate_classifier",
+      "x": 1008.17,
+      "y": 703.855
+    },
+    {
+      "id": "n-1797227808901-293",
+      "pluginId": "linux_mcscanx_block_tools",
+      "x": 1434.53,
+      "y": 178.228
+    }
+  ],
+  "connections": [
+    {
+      "from": {
+        "nodeId": "n-1797227808894-427",
+        "port": "0",
+        "portKey": "n-1797227808894-427::mcscanx_gff::out::0"
+      },
+      "to": {
+        "nodeId": "n-1797227808900-742",
+        "port": "0",
+        "portKey": "n-1797227808900-742::coordinate_file::in::0"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1797227808894-427",
+        "port": "4",
+        "portKey": "n-1797227808894-427::species_gff::out::4"
+      },
+      "to": {
+        "nodeId": "n-1797227808900-667",
+        "port": "0",
+        "portKey": "n-1797227808900-667::coordinate_file::in::0"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1797227808900-742",
+        "port": "0",
+        "portKey": "n-1797227808900-742::collinearity::out::0"
+      },
+      "to": {
+        "nodeId": "n-1797227808901-293",
+        "port": "1",
+        "portKey": "n-1797227808901-293::collinearity_file::in::1"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1797227808894-427",
+        "port": "0",
+        "portKey": "n-1797227808894-427::mcscanx_gff::out::0"
+      },
+      "to": {
+        "nodeId": "n-1797227808901-293",
+        "port": "0",
+        "portKey": "n-1797227808901-293::coordinate_file::in::0"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1797227808894-427",
+        "port": "1",
+        "portKey": "n-1797227808894-427::sequences::out::1"
+      },
+      "to": {
+        "nodeId": "n-1797227808899-319",
+        "port": "0",
+        "portKey": "n-1797227808899-319::sequence_fastas::in::0"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1797227808899-319",
+        "port": "0",
+        "portKey": "n-1797227808899-319::mcscanx_blast::out::0"
+      },
+      "to": {
+        "nodeId": "n-1797227808900-742",
+        "port": "1",
+        "portKey": "n-1797227808900-742::homology_file::in::1"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1797227808899-319",
+        "port": "0",
+        "portKey": "n-1797227808899-319::mcscanx_blast::out::0"
+      },
+      "to": {
+        "nodeId": "n-1797227808900-667",
+        "port": "1",
+        "portKey": "n-1797227808900-667::blast_file::in::1"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1797227808899-319",
+        "port": "0",
+        "portKey": "n-1797227808899-319::mcscanx_blast::out::0"
+      },
+      "to": {
+        "nodeId": "n-1797227808901-293",
+        "port": "2",
+        "portKey": "n-1797227808901-293::blast_file::in::2"
+      }
+    },
+    {
+      "from": {
+        "nodeId": "n-1797227808894-427",
+        "port": "1",
+        "portKey": "n-1797227808894-427::sequences::out::1"
+      },
+      "to": {
+        "nodeId": "n-1797227808898-270",
+        "port": "0",
+        "portKey": "n-1797227808898-270::sequence_fastas::in::0"
+      }
+    }
+  ]
+}
