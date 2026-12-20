@@ -1,7 +1,7 @@
 {
   "registry_version": "1.0",
   "registry_kind": "workflow",
-  "generated_at": "2026-12-20T09:03:22.834Z",
+  "generated_at": "2026-12-20T09:17:46.364Z",
   "workflows": [
     {
       "id": "autodock_vina_docking_split",
@@ -48,7 +48,7 @@
           }
         }
       ],
-      "author": "PrimiGenius",
+      "author": "Daoker",
       "updated_at": "2026-05-19T14:22:05.690Z"
     },
     {
@@ -144,7 +144,7 @@
           }
         }
       ],
-      "author": "PrimiGenius",
+      "author": "Daoker",
       "updated_at": "2026-07-19T09:52:45.051Z"
     },
     {
@@ -224,7 +224,7 @@
           }
         }
       ],
-      "author": "PrimiGenius",
+      "author": "Daoker",
       "updated_at": "2026-12-14T06:37:47.059Z"
     },
     {
@@ -304,7 +304,7 @@
           }
         }
       ],
-      "author": "PrimiGenius",
+      "author": "Daoker",
       "updated_at": "2026-05-15T15:51:52.913Z"
     },
     {
@@ -368,7 +368,7 @@
           }
         }
       ],
-      "author": "PrimiGenius",
+      "author": "Daoker",
       "updated_at": "2026-06-06T13:03:28.057Z"
     }
   ]
